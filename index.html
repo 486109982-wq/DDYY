@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>圣诞·资源仓库</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -36,9 +36,8 @@ body{
   background:radial-gradient(circle at 50% 30%, #3d2a5e, #1b1130);
   border:2px solid rgba(255,255,255,.35);
   box-shadow:0 0 26px rgba(154,123,255,.22);
-  overflow:hidden;
 }
-.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.logo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .brand{font-size:21px;font-weight:700;letter-spacing:.10em;color:#f8f1dd;text-shadow:0 0 14px rgba(201,178,115,.30);margin-bottom:10px}
 .clock{
   display:inline-flex;align-items:center;gap:6px;
@@ -265,6 +264,55 @@ footer .ops{display:flex;gap:14px}
 /* 搜索按钮成功反馈 */
 .go-btn.ok{background:linear-gradient(180deg,#3ec97f,#2aa863);box-shadow:0 6px 16px rgba(47,191,116,.35)}
 .search.ok{border-color:rgba(126,226,168,.65)!important;box-shadow:0 0 0 3px rgba(47,191,116,.16)!important}
+
+/* ===== 移植动画 + 禁用页面缩放 ===== */
+:root{--spring:cubic-bezier(.22,1,.36,1);--ios:cubic-bezier(.4,0,.2,1)}
+@keyframes fadeUp{from{opacity:0;transform:translate3d(0,18px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes ringFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes halo{0%{opacity:.85;transform:scale(.92)}60%{opacity:.35}100%{opacity:0;transform:scale(1.5)}}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes jelly{0%{transform:scale(1,1)}20%{transform:scale(1.16,.84) rotate(-2deg)}40%{transform:scale(.88,1.12) rotate(2deg)}60%{transform:scale(1.08,.94) rotate(-1deg)}80%{transform:scale(.97,1.03) rotate(.5deg)}100%{transform:scale(1,1) rotate(0)}}
+@keyframes btnPop{0%{opacity:.75;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes unlockGlow{0%{box-shadow:0 0 0 0 rgba(48,209,88,.5)}100%{box-shadow:0 0 0 28px rgba(48,209,88,0)}}
+@keyframes spinCW{to{transform:rotate(360deg)}}
+@keyframes spinCCW{to{transform:rotate(-360deg)}}
+@keyframes pulseCore{0%,100%{transform:scale(.92);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+@keyframes ripple{0%{transform:scale(.85);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+@keyframes fxBlink{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes shakeRing{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes bootIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+
+.hero,.notice{animation:fadeUp .55s var(--spring) both}
+.logo{position:relative;z-index:0;animation:ringFloat 5s ease-in-out infinite;box-shadow:0 0 20px rgba(154,123,255,.38),0 0 42px rgba(123,92,240,.20),inset 0 0 12px rgba(196,181,253,.18)}
+.logo::before{content:"";position:absolute;inset:-5px;border-radius:50%;z-index:-1;padding:2px;background:conic-gradient(from 0deg,#8a6bff,#5bc8ff,#c4b5fd,#ffd93d,#8a6bff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinCW 6s linear infinite}
+.logo::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px solid rgba(196,181,253,.5);box-shadow:0 0 18px rgba(154,123,255,.45),inset 0 0 10px rgba(154,123,255,.2);animation:halo 3.6s ease-out infinite;pointer-events:none}
+.clock .dot{animation:pulse 2.4s infinite}
+
+.go-btn,.btn-ok,.btn-check,.tut-entry{position:relative}
+.go-btn,.btn-ok,.btn-check{overflow:hidden}
+.go-btn::after,.btn-ok::after,.btn-check::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle,rgba(255,255,255,.5),transparent 62%);opacity:0;transform:scale(.4);pointer-events:none}
+.fx-pop::after{animation:btnPop .45s ease-out}
+.fx-jelly{animation:jelly .55s cubic-bezier(.28,1.6,.45,1)}
+.unlockFlash{animation:unlockGlow .85s var(--ios)}
+
+.fx-dual-wrap{display:flex;flex-direction:column;align-items:center;padding:14px 0 4px}
+.fx-dual{position:relative;width:72px;height:72px;margin:0 auto}
+.fx-dual .ring{position:absolute;inset:0;border-radius:50%;border:3px solid transparent}
+.fx-dual .r1{border-top-color:#c4b5fd;border-right-color:rgba(196,181,253,.35);animation:spinCW .9s linear infinite}
+.fx-dual .r2{inset:11px;border-bottom-color:#30d158;border-left-color:rgba(48,209,88,.35);animation:spinCCW .75s linear infinite}
+.fx-dual .core{position:absolute;inset:24px;border-radius:50%;background:radial-gradient(circle,#c4b5fd,#6d28d9);box-shadow:0 0 20px rgba(139,92,246,.8);animation:pulseCore 1s ease-in-out infinite}
+.fx-dual .spark{position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(196,181,253,.25);animation:ripple 1.4s ease-out infinite}
+.fx-dual-text{margin-top:12px;font-size:12.5px;color:#d6c8ff;letter-spacing:1.2px;animation:fxBlink 1.2s ease-in-out infinite}
+.fx-dual.fail{animation:shakeRing .5s var(--ios)}
+.fx-dual.fail .r1{border-top-color:#ff6b6b;border-right-color:rgba(255,107,107,.35);animation:spinCW .75s linear infinite}
+.fx-dual.fail .r2{border-bottom-color:#ff453a;border-left-color:rgba(255,69,58,.35);animation:spinCCW .65s linear infinite}
+.fx-dual.fail .core{background:radial-gradient(circle,#ff8a8a,#b91c1c);box-shadow:0 0 20px rgba(255,69,58,.8)}
+.fx-dual.fail .spark{border-color:rgba(255,107,107,.3)}
+.fx-dual-wrap.fail .fx-dual-text{color:#ff9b9b}
+
+html,body{touch-action:manipulation}
+.search,.key-input{font-size:16px}
+
 </style>
 </head>
 <body>
@@ -606,6 +654,11 @@ footer .ops{display:flex;gap:14px}
       </button>
       <button class="btn-ok" id="okBtn">下载</button>
     </div>
+    <div id="fxLoading" class="fx-dual-wrap" style="display:none">
+      <div class="fx-dual" id="fxRing"><div class="ring r1"></div><div class="ring r2"></div><div class="core"></div><div class="spark"></div></div>
+      <div class="fx-dual-text" id="fxText">正在验证密钥…</div>
+    </div>
+
   </div>
 </div>
 
@@ -766,6 +819,19 @@ function showKeyErr(){
   modal.classList.remove('shake');
   void modal.offsetWidth;
   modal.classList.add('shake');
+  var fxL=document.getElementById('fxLoading');
+  var fxR=document.getElementById('fxRing');
+  var fxT=document.getElementById('fxText');
+  if(fxL&&fxR){
+    fxL.style.display="flex";
+    fxR.classList.add('fail');
+    fxT.textContent="验证失败，请核对卡密";
+    setTimeout(function(){
+      fxL.style.display="none";
+      fxR.classList.remove('fail');
+      fxT.textContent="正在验证密钥…";
+    },600);
+  }
   keyInput.focus();
 }
 
@@ -786,7 +852,15 @@ function unlock(){
     showKeyErr();
     return;
   }
-  window.location.href = TARGET_URL;
+  var fxLoading=document.getElementById('fxLoading');
+  var fxRing=document.getElementById('fxRing');
+  var fxText=document.getElementById('fxText');
+  fxLoading.style.display='flex';
+  fxRing.classList.remove('fail');
+  fxText.textContent='正在验证密钥…';
+  modal.classList.add('unlockFlash');
+  setTimeout(function(){ window.location.href=TARGET_URL; }, 900);
+
 }
 
 /* ================= 9. 事件绑定 ================= */
@@ -831,5 +905,30 @@ setInterval(tickClock, 1000);
 /* ================= 11. 初始化 ================= */
 render();
 </script>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.go-btn,.btn-ok,.btn-check,.tut-entry');
+  Array.prototype.forEach.call(btns,function(b){
+    b.addEventListener('pointerdown',function(){
+      b.classList.remove('fx-jelly');void b.offsetWidth;b.classList.add('fx-jelly');
+      b.classList.remove('fx-pop');void b.offsetWidth;b.classList.add('fx-pop');
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  document.addEventListener('touchmove',function(e){
+    if(e.touches && e.touches.length>1){ e.preventDefault(); }
+  },{passive:false});
+  document.addEventListener('gesturestart',function(e){ e.preventDefault(); });
+  document.addEventListener('gesturechange',function(e){ e.preventDefault(); });
+  document.addEventListener('gestureend',function(e){ e.preventDefault(); });
+  document.addEventListener('dblclick',function(e){ e.preventDefault(); });
+})();
+</script>
+
+
 </body>
 </html>
